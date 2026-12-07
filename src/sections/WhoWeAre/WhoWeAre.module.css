@@ -1,0 +1,416 @@
+.section {
+  position: relative;
+  min-height: 110vh;
+  padding: clamp(8rem, 14vw, 13rem) 0 clamp(9rem, 15vw, 14rem);
+  overflow: hidden;
+  color: var(--color-cream);
+  background:
+    radial-gradient(circle at 82% 22%, rgb(126 24 20 / 19%), transparent 26rem),
+    linear-gradient(115deg, #080908 0%, #0c0d0c 58%, #120a08 100%);
+}
+
+.section::before {
+  position: absolute;
+  inset: 0;
+  content: '';
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 8rem 8rem;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 75%, transparent);
+  pointer-events: none;
+}
+
+.backgroundWord {
+  position: absolute;
+  top: 4%;
+  left: -0.06em;
+  font-family: var(--font-heading);
+  font-size: clamp(10rem, 25vw, 29rem);
+  font-weight: 400;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  color: rgb(244 239 229 / 2.8%);
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.progressLine {
+  position: absolute;
+  z-index: 3;
+  top: 18%;
+  right: calc(var(--page-padding) * 0.55);
+  width: 1px;
+  height: 64%;
+  background: linear-gradient(to bottom, var(--color-red), var(--color-gold), transparent);
+  transform-origin: top;
+}
+
+.layout {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+  align-items: center;
+  column-gap: clamp(4rem, 9vw, 10rem);
+  row-gap: 4rem;
+}
+
+.visualColumn {
+  position: relative;
+  min-height: clamp(44rem, 68vw, 68rem);
+}
+
+.portraitFrame {
+  position: absolute;
+  top: 3%;
+  left: clamp(1rem, 5vw, 5rem);
+  width: min(72%, 36rem);
+  aspect-ratio: 0.69;
+  overflow: hidden;
+  margin: 0;
+  background: #171817;
+  box-shadow: 0 3.5rem 8rem rgb(0 0 0 / 48%);
+  will-change: clip-path;
+}
+
+.portraitFrame::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0.85rem;
+  content: '';
+  border: 1px solid rgb(244 239 229 / 19%);
+  pointer-events: none;
+}
+
+.portraitFrame img {
+  width: 100%;
+  height: 116%;
+  margin-top: -8%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  filter: saturate(0.72) contrast(1.12) brightness(0.82);
+  will-change: transform;
+}
+
+.imageShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgb(5 6 5 / 86%), transparent 38%),
+    linear-gradient(135deg, transparent 50%, rgb(106 17 18 / 18%));
+  pointer-events: none;
+}
+
+.portraitFrame figcaption {
+  position: absolute;
+  z-index: 3;
+  right: 1.6rem;
+  bottom: 1.45rem;
+  left: 1.6rem;
+  display: flex;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgb(244 239 229 / 24%);
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.52rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(244 239 229 / 68%);
+}
+
+.floatingFrame {
+  position: absolute;
+  z-index: 3;
+  overflow: hidden;
+  margin: 0;
+  border: 0.45rem solid #0b0c0b;
+  background: #181918;
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 55%);
+  will-change: transform;
+}
+
+.floatingFrame::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  box-shadow: inset 0 0 0 1px rgb(244 239 229 / 14%);
+  background: linear-gradient(to top, rgb(4 5 4 / 42%), transparent 52%);
+  pointer-events: none;
+}
+
+.floatingFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.68) contrast(1.12) brightness(0.74);
+  transition: transform 1.2s var(--transition-slow), filter 1.2s ease;
+}
+
+.floatingFrame:hover img {
+  filter: saturate(0.9) contrast(1.08) brightness(0.88);
+  transform: scale(1.04);
+}
+
+.kitchenFrame {
+  top: 11%;
+  right: 0;
+  width: min(43%, 21rem);
+  aspect-ratio: 1.18;
+}
+
+.kitchenFrame img {
+  object-position: 55% 44%;
+}
+
+.sushiFrame {
+  right: 4%;
+  bottom: 4%;
+  width: min(36%, 17rem);
+  aspect-ratio: 0.8;
+}
+
+.sushiFrame img {
+  object-position: 52% 30%;
+}
+
+.visualIndex {
+  position: absolute;
+  bottom: 7%;
+  left: 0;
+  padding-left: 3.8rem;
+  font-family: var(--font-accent);
+  font-size: 0.78rem;
+  font-style: italic;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+}
+
+.visualIndex::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 2.8rem;
+  height: 1px;
+  content: '';
+  background: var(--color-red);
+}
+
+.content {
+  max-width: 41rem;
+  padding-top: 5rem;
+  will-change: transform;
+}
+
+.title {
+  display: flex;
+  max-width: 11ch;
+  margin-top: 1.15rem;
+  flex-direction: column;
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 5.7vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.91;
+  letter-spacing: -0.048em;
+  text-wrap: balance;
+}
+
+.titleAccent {
+  color: var(--color-red);
+}
+
+.lead {
+  max-width: 35rem;
+  margin-top: clamp(2.4rem, 5vw, 4rem);
+  font-family: var(--font-accent);
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-style: italic;
+  line-height: 1.48;
+  color: rgb(244 239 229 / 92%);
+}
+
+.description {
+  max-width: 35rem;
+  margin-top: 1.6rem;
+  padding-left: 1.35rem;
+  border-left: 1px solid rgb(200 164 106 / 62%);
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: rgb(244 239 229 / 58%);
+}
+
+.signature {
+  display: flex;
+  margin-top: 2.7rem;
+  align-items: center;
+  gap: 1rem;
+}
+
+.signatureMark {
+  display: grid;
+  width: 4.3rem;
+  height: 4.3rem;
+  border: 1px solid rgb(200 164 106 / 56%);
+  border-radius: 50%;
+  place-items: center;
+  font-family: var(--font-accent);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-red);
+  transform: rotate(-8deg);
+}
+
+.signature > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.signature strong {
+  font-family: var(--font-accent);
+  font-size: 1.08rem;
+  font-weight: 550;
+}
+
+.signature small {
+  font-size: 0.56rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(244 239 229 / 48%);
+}
+
+.values {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: clamp(1rem, 5vw, 4rem);
+  border-top: 1px solid rgb(244 239 229 / 15%);
+  border-bottom: 1px solid rgb(244 239 229 / 15%);
+}
+
+.value {
+  display: grid;
+  min-height: 11rem;
+  padding: 1.7rem clamp(1.2rem, 3vw, 2.5rem);
+  grid-template-columns: 2.4rem 1fr;
+  align-content: center;
+  column-gap: 0.8rem;
+  transition: background var(--transition-normal);
+}
+
+.values > * + * .value {
+  border-left: 1px solid rgb(244 239 229 / 15%);
+}
+
+.value:hover {
+  background: rgb(244 239 229 / 3.5%);
+}
+
+.value > span {
+  padding-top: 0.25rem;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-style: italic;
+  color: var(--color-red);
+}
+
+.value h3 {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.value p {
+  grid-column: 2;
+  max-width: 18rem;
+  margin: 0.65rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: rgb(244 239 229 / 48%);
+}
+
+@media (max-width: 1050px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .content {
+    order: -1;
+    max-width: 47rem;
+    padding-top: 0;
+  }
+
+  .visualColumn {
+    width: min(100%, 50rem);
+    min-height: clamp(42rem, 105vw, 61rem);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    min-height: auto;
+    padding: 7rem 0 7.5rem;
+  }
+
+  .backgroundWord {
+    top: 9%;
+  }
+
+  .progressLine {
+    display: none;
+  }
+
+  .title {
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .visualColumn {
+    min-height: 40rem;
+  }
+
+  .portraitFrame {
+    left: 0;
+    width: 76%;
+  }
+
+  .kitchenFrame {
+    top: 17%;
+    width: 42%;
+  }
+
+  .sushiFrame {
+    right: 2%;
+    bottom: 0;
+    width: 39%;
+  }
+
+  .visualIndex {
+    bottom: 2%;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+  }
+
+  .value {
+    min-height: 8.5rem;
+  }
+
+  .values > * + * .value {
+    border-top: 1px solid rgb(244 239 229 / 15%);
+    border-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floatingFrame img {
+    transition: none;
+  }
+}

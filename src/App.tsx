@@ -1,37 +1,31 @@
 import Header from './components/Header/Header'
-import heroImage from './assets/images/salmon-rolls.jpeg'
+import Hero from './sections/Hero/Hero'
+import About from './sections/About/About'
+import WhoWeAre from './sections/WhoWeAre/WhoWeAre'
+import Gallery from './sections/Gallery/Gallery'
+import Visit from './sections/Visit/Visit'
+import MenuPreview from './sections/MenuPreview/MenuPreview'
+import MenuPage from './pages/MenuPage/MenuPage'
+import ExperienceTicker from './components/ExperienceTicker/ExperienceTicker'
 import styles from './App.module.css'
 
 function App() {
+  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
+
+  if (currentPath === '/menu') {
+    return <MenuPage />
+  }
+
   return (
     <main className={styles.page}>
       <Header />
-
-      <section id="inicio" className={styles.preview}>
-        <div className={styles.content}>
-          <p className="eyebrow">Cocina creativa</p>
-
-          <h1 className={styles.title}>
-            Sabores sin
-            <span className={styles.titleAccent}> fronteras.</span>
-          </h1>
-
-          <p className={styles.description}>
-            Una experiencia donde la creatividad, la técnica y diferentes
-            culturas se encuentran en cada plato.
-          </p>
-
-          <p className={styles.status}>Propuesta visual en desarrollo</p>
-        </div>
-
-        <figure className={styles.imageWrapper}>
-          <img
-            className={styles.heroImage}
-            src={heroImage}
-            alt="Rolls de salmón de Fusión Restaurante"
-          />
-        </figure>
-      </section>
+      <Hero />
+      <ExperienceTicker />
+      <About />
+      <WhoWeAre />
+      <Gallery />
+      <MenuPreview />
+      <Visit />
     </main>
   )
 }

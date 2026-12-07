@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Italiana&family=Manrope:wght@400;500;600;700&display=swap');
 
 html {
   color-scheme: dark;
@@ -11,16 +11,19 @@ body {
   font-size: var(--text-body);
   line-height: 1.6;
   color: var(--color-cream);
-  background:
-    radial-gradient(
-      circle at 85% 10%,
-      rgb(159 189 69 / 8%),
-      transparent 30rem
-    ),
-    var(--color-background);
+  background: var(--color-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  border: 1px solid rgb(255 255 255 / 6%);
+  content: '';
+  pointer-events: none;
 }
 
 #root {
@@ -41,9 +44,14 @@ body {
 }
 
 .eyebrow {
-  font-size: var(--text-small);
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.62rem, 0.8vw, 0.72rem);
+  font-weight: 650;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-green);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 4px;
 }

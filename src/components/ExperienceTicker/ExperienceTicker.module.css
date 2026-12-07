@@ -1,0 +1,225 @@
+.ticker {
+  position: relative;
+  z-index: 4;
+  padding: clamp(1.15rem, 2vw, 1.8rem) 0;
+  overflow: hidden;
+  border-top: 1px solid rgb(244 239 229 / 14%);
+  border-bottom: 1px solid rgb(244 239 229 / 14%);
+  color: var(--color-cream);
+  background:
+    radial-gradient(circle at 12% 50%, rgb(229 34 45 / 11%), transparent 22rem),
+    linear-gradient(90deg, #080908, #11120f 52%, #080908);
+  isolation: isolate;
+}
+
+.ticker::before,
+.ticker::after {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  width: clamp(2.5rem, 9vw, 10rem);
+  content: '';
+  pointer-events: none;
+}
+
+.ticker::before {
+  left: 0;
+  background: linear-gradient(to right, #080908, transparent);
+}
+
+.ticker::after {
+  right: 0;
+  background: linear-gradient(to left, #080908, transparent);
+}
+
+.accessibleText {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.row + .row {
+  margin-top: 0.45rem;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  flex-shrink: 0;
+  animation: ticker-forward 48s linear infinite;
+  will-change: transform;
+}
+
+.trackReverse {
+  animation-name: ticker-reverse;
+  animation-duration: 62s;
+}
+
+.group {
+  display: flex;
+  padding-right: 2rem;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(1.7rem, 3vw, 3.2rem);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: clamp(1.7rem, 3vw, 3.2rem);
+  white-space: nowrap;
+}
+
+.primaryRow .item > span:first-child {
+  font-family: var(--font-accent);
+  font-size: clamp(1.7rem, 3vw, 3.15rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.primaryRow .item:nth-child(3n + 2) > span:first-child {
+  color: var(--color-red);
+}
+
+.primaryRow .item:nth-child(3n) > span:first-child {
+  color: var(--color-green);
+}
+
+.secondaryRow .item > span:first-child {
+  font-size: clamp(0.48rem, 0.7vw, 0.62rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(244 239 229 / 52%);
+}
+
+.secondaryRow .spark {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.42rem;
+  color: var(--color-gold);
+}
+
+.spark {
+  display: inline-grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid rgb(200 164 106 / 34%);
+  border-radius: 50%;
+  place-items: center;
+  font-size: 0.55rem;
+  color: var(--color-gold);
+  animation: seal-spin 9s linear infinite;
+}
+
+.seal {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  right: clamp(1rem, 3vw, 3rem);
+  display: grid;
+  width: clamp(3rem, 5vw, 4.5rem);
+  height: clamp(3rem, 5vw, 4.5rem);
+  border: 1px solid rgb(244 239 229 / 24%);
+  border-radius: 50%;
+  place-items: center;
+  color: var(--color-red);
+  background: rgb(8 9 8 / 72%);
+  backdrop-filter: blur(0.7rem);
+  box-shadow: 0 0 0 0.35rem rgb(8 9 8 / 48%);
+  transform: translateY(-50%);
+}
+
+.seal::before {
+  position: absolute;
+  inset: 0.32rem;
+  content: '';
+  border: 1px dashed rgb(200 164 106 / 42%);
+  border-radius: 50%;
+  animation: seal-spin 14s linear infinite;
+}
+
+.seal span {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+}
+
+@keyframes ticker-forward {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes ticker-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes seal-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 600px) {
+  .ticker {
+    padding: 1rem 0;
+  }
+
+  .row + .row {
+    margin-top: 0.55rem;
+  }
+
+  .primaryRow .item > span:first-child {
+    font-size: 1.65rem;
+  }
+
+  .group,
+  .item {
+    gap: 1.35rem;
+  }
+
+  .group {
+    padding-right: 1.35rem;
+  }
+
+  .spark {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .seal {
+    right: 0.85rem;
+    width: 3.1rem;
+    height: 3.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .spark,
+  .seal::before {
+    animation-play-state: paused;
+  }
+}
